@@ -1,12 +1,14 @@
 # Allow zend_* symbol references
 %define _disable_ld_no_undefined 1
 
+%define rc RC2
+
 Name:		php-redis
-Version:	6.3.0
-Release:	1
+Version:	6.4.0
+Release:	0.rc2.1
 Summary:	PHP extension for communicating with Redis
 URL:		https://pecl.php.net/package/redis
-Source0:	https://pecl.php.net/get/redis-%{version}.tgz
+Source0:	https://pecl.php.net/get/redis-%{version}%{rc}.tgz
 License:	PHP-3.01
 Group:		Development/PHP
 BuildRequires:	autoconf automake slibtool make
@@ -19,7 +21,7 @@ The phpredis extension provides an API for communicating with the Redis
 key-value store from PHP. It is required by grommunio-sync.
 
 %prep
-%autosetup -p1 -n redis-%{version}
+%autosetup -p1 -n redis-%{version}%{rc}
 
 %build
 phpize
